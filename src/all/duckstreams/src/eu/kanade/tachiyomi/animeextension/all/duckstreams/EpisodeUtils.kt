@@ -336,6 +336,7 @@ internal fun buildEpisodeList(
         episode_number = number.toFloat()
         summary = episodeSummary(video)
         preview_url = video.thumbnail
+        fillermark = video.isFiller == true || video.isMixedFiller == true
         date_upload = parseReleaseDateMillis(video.released) ?: 0L
     }
 
