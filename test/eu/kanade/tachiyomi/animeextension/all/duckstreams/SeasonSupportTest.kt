@@ -159,4 +159,37 @@ class SeasonSupportTest {
         assertEquals(listOf("Season 1", "Season 1", "Season 2", "Season 2", "Specials"), anymex.map { it.scanlator })
         assertEquals(listOf(1f, 2f, 1f, 2f, 1f), anymex.map { it.episode_number })
     }
+
+    @Test
+    fun `buildEpisodeList maps provider episode description thumbnail air date and metadata`() {
+        val meta = json.decodeFromString<MetaDto>(
+            """
+            {
+              "id": "kitsu:12",
+              "type": "series",
+              "name": "One Piece",
+              "genres": ["Anime"],
+              "videos": [
+                {
+                  "id": "kitsu:12:1",
+                  "title": "I'm Luffy! The Man Who's Gonna Be King of the Pirates!",
+                  "season": 1,
+                  "episode": 1,
+                  "overview": "Luffy sets sail.",
+                  "thumbnail": "https://example.com/episode-1.jpg",
+                  "released": "1999-10-20T11:00:00.000Z",
+                  "runtime": "24min",
+                  "isFiller": true,
+                  "isRecap": true
+                }
+              ]
+            }
+            """.trimIndent(),
+        )
+
+        val episode = buildEpisodeList(meta, MediaUrl("series", "anime.series", "kitsu:12")).single()
+        assertEquals("Luffy sets sail.\n\nRuntime: 24min\nTags: Filler, Recap", episode.summary)
+        assertEquals("https://example.com/episode-1.jpg", episode.preview_url)
+        assertEquals(parseReleaseDateMillis("1999-10-20T11:00:00.000Z"), episode.date_upload)
+    }
 }
