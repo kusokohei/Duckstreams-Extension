@@ -290,7 +290,7 @@ Module-scoped checks:
 
 DuckStreams is an independent extension that does not include or host media. It exists thanks to:
 
-- **Kusokohei** — DuckStreams author and maintainer.
+- **Kusokohei (me)** — I built and maintain DuckStreams.
 - **Akariusedyeet / dawn-used-yeet-alt** — season support (PR #70) and additional contributions.
 - **[Yūzōnō anime-extensions](https://github.com/yuzono/anime-extensions)** — this repository is a fork of it; it supplies the build logic, `core`, `extensions-lib`, shared libraries and repository tooling.
 - **[Keiyoushi](https://github.com/keiyoushi/extensions-source) / [Yūzōnō manga extensions](https://github.com/yuzono/tachiyomi-extensions)** and **[Secozzi/aniyomi-extensions](https://github.com/Secozzi/aniyomi-extensions)** — upstream extension framework, conventions and scripts that this repo's tooling derives from.
