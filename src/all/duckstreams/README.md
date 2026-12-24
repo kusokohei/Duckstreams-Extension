@@ -1,6 +1,6 @@
 # DuckStreams module
 
-Phase 1 bridge between AnymeX and a Stremio-protocol stream addon configured for Duck Streams / AIOStreams + TorBox.
+Aniyomi-format extension (extensions-lib 16 / `AniSource`) for compatible hosts, including Aniiku, Animiru, AnymeX/DuckX and other Aniyomi-format forks. It connects the host to a Stremio-protocol stream add-on configured for Duck Streams / AIOStreams + TorBox.
 
 ## Settings
 
@@ -34,7 +34,7 @@ Phase 1 bridge between AnymeX and a Stremio-protocol stream addon configured for
 - Requests include the release filename, video hash, and size when available; up to three distinct release extras are queried concurrently alongside the shared fallback. OpenSubtitles v3 is skipped for release-specific extras because it ignores them, and the shared request still queries it.
 - `Track.lang` labels include forced/SDH flags when the addon provides them and append the provider name, e.g. `English [Forced, Addon Name]`. Language detection and preferred-language ordering still recognize the base language.
 - When the same subtitle URL appears with different regional/case language tags (`en`, `eng`, `en-US`, `English`), only the first track is kept; preferred-language tracks are listed first in priority-list order. Stream labels show a compact subtitle availability hint such as `◌ 3 subs · EN/JA`.
-- **Host-side limits (not fixable in an extension):** sidecar `.srt`/`.ass` files packed inside a torrent are not surfaced because AnymeX/TorrServer filters the file list to video; embedded MKV subtitles come from the player's Embedded tab, not the extension; the host Source-tab subtitle-provider display and lazy per-video subtitle loading are controlled by the app. Torrent releases expose subtitles that AnymeX/TorrServer provide with the stream.
+- **Host-side limits (not fixable in an extension):** sidecar `.srt`/`.ass` files packed inside a torrent may not be surfaced when a host or TorrServer filters the file list to video (for example AnymeX with TorrServer); embedded MKV subtitles come from the player's Embedded tab, not the extension; the host Source-tab subtitle-provider display and lazy per-video subtitle loading are controlled by the app. Torrent releases expose the subtitles that the host and TorrServer provide with the stream.
 
 ## Episodes and stream labels
 
