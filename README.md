@@ -41,7 +41,7 @@ DuckStreams connects your anime app to **your own** Stremio-protocol playback ad
 
 <br><br>
 
-<strong>Tap any screen below to open the full-resolution 4K capture</strong>
+<strong>Tap any screen below to open the full-resolution capture</strong>
 
 </div>
 
@@ -176,7 +176,7 @@ If the built-in AIOMetadata provider is temporarily unreachable, DuckStreams can
 | **Preferred language** | `en` | Prioritises matching streams and subtitle tracks. Use codes such as `en`, `ja` or `pt-BR`. Leave blank to disable prioritisation. |
 | **Preferred subtitle language** | Same as stream language | Optional comma-separated priority list, for example `en, ja, pt-BR`. Earlier languages come first. Leave blank to reuse the stream language. |
 | **Stream title style** | Minimal (iOS-style) | Quiet two-line labels with monochrome glyphs, or **Emoji** for colour badges. |
-| **Minimum stream resolution** | Any resolution | Hide streams below **720p**, below **1080p**, or show **2160p (4K) only**. Streams without a recognisable resolution stay visible. |
+| **Minimum stream resolution** | Any resolution | Hide streams below **720p**, below **1080p**, or show **2160p only**. Streams without a recognisable resolution stay visible. |
 | **Show HTTP streams** | On | Include direct HTTP/debrid streams alongside torrents. Turn off for torrent/P2P only. |
 | **Show unverified torrents** | Off | Include torrents whose filename does not confirm the selected episode, or season packs. These get an **Unverified** marker. Streams that explicitly name a different episode are still rejected. |
 | **Show anime specials** | Off | Append season-0 OVAs/specials after regular anime episodes, keeping their own season-0 playback coordinates. |
@@ -288,7 +288,14 @@ Module-scoped checks:
 
 ## Credits and license
 
-DuckStreams uses the Stremio add-on protocol, AIOMetadata and OpenSubtitles v3, and is built on the extension infrastructure from the Yūzōnō anime-extensions project. It is an independent extension and does not include or host media.
+DuckStreams is an independent extension that does not include or host media. It exists thanks to:
+
+- **Kusokohei** — DuckStreams author and maintainer.
+- **Akariusedyeet / dawn-used-yeet-alt** — season support (PR #70) and additional contributions.
+- **[Yūzōnō anime-extensions](https://github.com/yuzono/anime-extensions)** — this repository is a fork of it; it supplies the build logic, `core`, `extensions-lib`, shared libraries and repository tooling.
+- **[Keiyoushi](https://github.com/keiyoushi/extensions-source) / [Yūzōnō manga extensions](https://github.com/yuzono/tachiyomi-extensions)** and **[Secozzi/aniyomi-extensions](https://github.com/Secozzi/aniyomi-extensions)** — upstream extension framework, conventions and scripts that this repo's tooling derives from.
+- **[Aniyomi](https://github.com/aniyomiorg/aniyomi), Aniiku, [Animiru](https://github.com/Animiru), AnymeX/DuckX** and other compatible host developers — the extensions-lib 16 runtime and app UI.
+- **Stremio add-on ecosystem** — the Stremio add-on protocol, **AIOMetadata**, **OpenSubtitles v3**, and **Duck Streams / AIOStreams**.
 
 Licensed under the [Apache License 2.0](LICENSE).
 

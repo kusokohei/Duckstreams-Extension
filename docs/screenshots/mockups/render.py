@@ -9,7 +9,7 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 W, H = 751, 1571
 N = 4
-OUT_W, OUT_H = 2160, 4518  # 4K-class portrait (2160 px wide, 2.876x)
+OUT_W, OUT_H = 2160, 4518  # full-resolution portrait (2160 px wide, 2.876x)
 scale = OUT_W / W
 
 url = "file:///" + HTML.replace("\\", "/")
