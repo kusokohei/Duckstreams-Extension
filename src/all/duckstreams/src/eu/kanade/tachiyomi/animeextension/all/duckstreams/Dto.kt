@@ -189,6 +189,7 @@ data class VideoDto(
         scanlator = sub.replace(scanlatorTemplate).trim().takeNotBlank()
         summary = episodeSummary(this@VideoDto)
         preview_url = thumbnail
+        fillermark = isFiller == true || isMixedFiller == true
         episode_number = episode?.toFloat() ?: 1F
         date_upload = parseReleaseDateMillis(released) ?: 0L
     }
